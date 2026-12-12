@@ -74,6 +74,38 @@
         "@type": "Answer",
         "text": "Yes. Online therapy allows you to stay in your own familiar space where you already feel comfortable. Video sessions offer the relational connection needed for somatic work, allowing us to attend to bodily cues, pacing, and grounding just as attentively as in-person sessions."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What does trauma-informed mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means safety comes first. A trauma-informed approach puts personal safety, clear consent and gentle boundaries at the centre of the work, and you will never be pushed to recount overwhelming events before you feel grounded and ready."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my body still feel on edge when the danger has passed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After overwhelming experiences, the mind may try to move forward while the body keeps holding protective bracing. Hypervigilance, muscle tightness or numbness are protective strategies rather than personal shortcomings, and therapy works gently with them rather than forcing rapid change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Somatic Experiencing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Somatic Experiencing was developed by Dr Peter Levine. It explores how stress and traumatic experiences are held in the body, and how interrupted fight, flight or freeze responses can leave tension and bracing behind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often would we meet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most people meet weekly, and your session time can be held for you each week. You can also pay session by session, or book a bundle of four sessions at a reduced rate."
+      }
     }
   ]
 }
@@ -581,6 +613,171 @@
         animation-duration: 0.01ms !important;
       }
     }
+
+    /* ── Side page layout, rebuilt Dec 2026 (shared with the shame page) ── */
+    .sh-sec{ border-top: 1px solid var(--rule); }
+    .sh-in{ max-width: 1080px; margin: 0 auto; padding: 96px 48px; }
+    .sh-h2{
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15;
+      letter-spacing: -0.01em; margin-bottom: 32px;
+    }
+    .sh-p{ font-size: 16px; line-height: 1.75; color: rgba(25,25,23,0.74); max-width: 560px; }
+    .sh-p a{ color: var(--ink); border-bottom: 1px solid var(--low); }
+    .sh-p a:hover{ border-color: var(--ink); }
+    .sh-lead{ font-size: 15px; line-height: 1.7; color: rgba(25,25,23,0.74); margin: 48px 0 18px; }
+
+    .sh-switch{ display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--low); border-radius: 999px; }
+    .sh-switch button{
+      font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase;
+      min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px;
+      background: transparent; color: rgba(25,25,23,0.7); cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .sh-switch button[aria-pressed="true"]{ background: var(--ink); color: var(--paper); }
+    .sh-says{
+      display: grid; margin: 44px 0 36px;
+      font-family: 'Fraunces', serif; font-weight: 200;
+      font-size: clamp(46px, 8.4vw, 124px); line-height: 1.02; letter-spacing: -0.025em;
+    }
+    .sh-says span{ display: block; }
+    .sh-says .sh-says-shame{ font-style: italic; color: var(--forest); }
+    .sh-gs.is-ready .sh-says span{ grid-area: 1 / 1; transition: opacity 0.35s ease; }
+    .sh-gs.is-ready .sh-says span[aria-hidden="true"]{ opacity: 0; visibility: hidden; }
+    .sh-signs{ list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+    .sh-signs li{
+      border-top: 1px solid var(--ink); padding-top: 16px;
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: 22px; line-height: 1.3;
+    }
+
+    .sh-critic{ background: var(--forest); color: var(--paper); }
+    .sh-big{
+      font-family: 'Fraunces', serif; font-weight: 200;
+      font-size: clamp(34px, 5vw, 66px); line-height: 1.08; letter-spacing: -0.015em; max-width: 860px;
+    }
+    .sh-critic .sh-big{ font-style: italic; }
+    .sh-why{ margin-top: 40px; max-width: 600px; }
+    .sh-why summary{
+      list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; min-height: 44px;
+      font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase;
+      border-bottom: 1px solid rgba(246,243,238,0.6);
+    }
+    .sh-why summary::-webkit-details-marker{ display: none; }
+    .sh-why summary::after{ content: '+'; font-size: 16px; transition: transform 0.25s ease; }
+    .sh-why[open] summary::after{ transform: rotate(45deg); }
+    .sh-why-body{ padding-top: 22px; }
+    .sh-why-body p{ font-size: 17px; line-height: 1.75; color: rgba(246,243,238,0.9); }
+    .sh-why-body p + p{ margin-top: 14px; }
+    .sh-critic .sh-h2{ color: rgba(246,243,238,0.85); }
+
+    .sh-tabs{ display: flex; flex-wrap: wrap; gap: 8px 28px; border-bottom: 1px solid var(--rule); margin-bottom: 32px; }
+    .sh-tabs button{
+      background: none; border: 0; cursor: pointer; min-height: 48px; margin-bottom: -1px;
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: 21px;
+      color: rgba(25,25,23,0.62); border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .sh-tabs button:hover{ color: var(--ink); }
+    .sh-tabs button[aria-selected="true"]{ color: var(--forest); font-style: italic; border-bottom-color: var(--forest); }
+    .sh-panel p{ font-size: 19px; line-height: 1.7; max-width: 640px; }
+    .sh-panel + .sh-panel{ margin-top: 24px; }
+    .sh-tabs-ready .sh-panel + .sh-panel{ margin-top: 0; }
+
+    .sh-facts{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin-bottom: 48px; }
+    .sh-facts div{ border-top: 1px solid var(--ink); padding-top: 16px; }
+    .sh-facts dt{ font-family: 'Fraunces', serif; font-weight: 300; font-size: 34px; line-height: 1.1; }
+    .sh-facts dd{ margin-top: 6px; font-size: 14px; color: rgba(25,25,23,0.7); }
+    .sh-two{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
+    .sh-related a{
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      max-width: 560px; min-height: 56px; border-top: 1px solid var(--rule);
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: 20px;
+      transition: color 0.2s ease;
+    }
+    .sh-related a:last-child{ border-bottom: 1px solid var(--rule); }
+    .sh-related a::after{ content: '\2197'; font-family: 'Geist Mono', monospace; font-size: 14px; color: rgba(25,25,23,0.55); }
+    .sh-related a:hover{ color: var(--forest); }
+
+    .sh-faq{ max-width: 760px; border-bottom: 1px solid var(--rule); }
+    .sh-faq details{ border-top: 1px solid var(--rule); }
+    .sh-faq summary{
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      min-height: 64px; padding: 14px 0;
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: 21px; line-height: 1.3;
+    }
+    .sh-faq summary::-webkit-details-marker{ display: none; }
+    .sh-faq summary::after{ content: '+'; font-family: 'Geist Mono', monospace; font-size: 18px; color: rgba(25,25,23,0.6); transition: transform 0.25s ease; }
+    .sh-faq details[open] summary::after{ transform: rotate(45deg); }
+    .sh-faq details p{ padding: 0 0 26px; max-width: 640px; font-size: 16px; line-height: 1.75; color: rgba(25,25,23,0.74); }
+
+    .sh-cta{ border-top: 1px solid var(--rule); }
+    .sh-cta .sh-in{ padding-top: 104px; padding-bottom: 120px; }
+    .sh-cta .sh-big{ font-size: clamp(30px, 4.2vw, 54px); }
+    .sh-btn{
+      display: inline-flex; align-items: center; min-height: 52px; margin-top: 40px; padding: 0 28px;
+      background: var(--ink); color: var(--paper);
+      font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase;
+      transition: background 0.2s ease;
+    }
+    .sh-btn:hover{ background: var(--forest); }
+
+    .sh-switch button:focus-visible, .sh-tabs button:focus-visible, .sh-panel:focus-visible,
+    .sh-why summary:focus-visible, .sh-faq summary:focus-visible, .sh-related a:focus-visible, .sh-btn:focus-visible, .sh-p a:focus-visible{
+      outline: 2px solid var(--forest); outline-offset: 4px;
+    }
+    .sh-critic .sh-why summary:focus-visible{ outline-color: var(--paper); }
+
+    @media (max-width: 860px){
+      .sh-in{ padding: 64px 22px; }
+      .sh-signs{ grid-template-columns: 1fr; gap: 20px; }
+      .sh-facts{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+      .sh-two{ grid-template-columns: 1fr; }
+      .sh-tabs{ gap: 0 22px; }
+      .sh-tabs button{ font-size: 18px; }
+      .sh-facts dt{ font-size: 27px; }
+    }
+
+    /* Hero matches the homepage: full-height split, same photo crop */
+    .lp-hero{ min-height: 100svh; }
+    .lp-hero-text{ padding: 100px 56px 80px 48px; }
+    .lp-hero h1{ font-size: clamp(42px, 5.2vw, 74px); line-height: 1.1; font-style: normal; font-weight: 200; margin: 0; }
+    .lp-hero .lede{ font-size: 14.5px; max-width: 360px; margin-top: 32px; color: rgba(25,25,23,0.66); }
+    .lp-hero-photo img{ object-position: 50% 30%; }
+
+    /* Paper grain over the whole page */
+    body::after{
+      content: ''; position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Inner critic: woodland photo beside the forest panel */
+    .sh-critic{ display: grid; grid-template-columns: 1fr 1fr; }
+    .sh-critic-photo{ position: relative; min-height: 620px; overflow: hidden; }
+    .sh-critic-photo img{
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 68% 74%; filter: saturate(0.85);
+    }
+    .sh-critic .sh-in{ margin: 0; max-width: 620px; align-self: center; }
+
+    @media (max-width: 860px){
+      .lp-hero{ min-height: auto; }
+      .lp-hero-photo{ height: 110vw; max-height: 560px; }
+      .lp-hero-photo img{ object-position: 50% 58%; }
+      .lp-hero-text{ padding: 44px 24px 60px; }
+      .lp-hero h1{ font-size: clamp(36px, 9vw, 54px); }
+      .sh-critic{ grid-template-columns: 1fr; }
+      .sh-critic-photo{ min-height: 0; height: 78vw; max-height: 460px; }
+      .sh-critic-photo img{ object-position: 70% 80%; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .sh-says span, .sh-switch button, .sh-why summary::after, .sh-faq summary::after{ transition: none !important; }
+    }
+
+    /* Trauma page extras */
+    .tr-note{ margin-top: 28px; font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; font-size: 20px; line-height: 1.45; color: var(--forest); max-width: 560px; }
+    .tr-flip .sh-critic-photo{ order: 2; }
+    .tr-flip .sh-in{ justify-self: end; }
+    @media (max-width: 860px){ .tr-flip .sh-critic-photo{ order: 0; } }
   </style>
 </head>
 <body>
@@ -599,7 +796,7 @@
   <div class="lp-hero-text">
     <span class="mono-label">Trauma-Informed Therapy</span>
     <h1>Trauma-informed somatic therapy for <em>healing and safety.</em></h1>
-    <p class="lede">Living with unresolved trauma can feel as though your body remains braced for difficulties that happened long ago. You might experience hypervigilance, physical tension, or persistent alertness even in quiet moments. Trauma-informed somatic therapy provides a unhurried online space to help you explore these bodily responses at your own pace.</p>
+    <p class="lede">When trauma is unresolved, your body can stay braced for things that happened long ago. Trauma-informed somatic therapy offers an unhurried online space to explore these responses at your own pace.</p>
     <a class="lp-cta" href="/#contact">Book a free intro call &rarr;</a>
   </div>
   <div class="lp-hero-photo">
@@ -607,82 +804,129 @@
   </div>
 </section>
 
-<section class="lp-band">
-  <div class="lp-in">
-  <div class="qa">
-    <h2>What trauma-informed therapy means in practice</h2>
-    <p>A trauma-informed approach prioritises personal safety, clear consent, and gentle boundaries. Traditional talking therapy can sometimes create an implicit expectation to retell painful stories in detail. In my practice, establishing physical and emotional safety comes first. You will never be pushed to recount overwhelming events before feeling grounded and ready, allowing us to move strictly at a pace your system can manage.</p>
-    <p>Trauma influences how your nervous system perceives safety and threat. Following overwhelming experiences, the mind may seek to move forward while the body continues to hold protective bracing. A trauma-informed model recognises that hypervigilance, muscle tightness, or numbness are protective strategies rather than personal shortcomings. We respect these bodily responses rather than attempting to force rapid change.</p>
+<section class="sh-sec sh-gs" aria-labelledby="tr-why">
+  <div class="sh-in">
+    <h2 id="tr-why" class="sh-h2">Why you might still feel on edge</h2>
+    <div class="sh-switch" role="group" aria-label="Compare what the mind and the body do after trauma">
+      <button type="button" data-says="guilt" aria-pressed="true">Your mind</button>
+      <button type="button" data-says="shame" aria-pressed="false">Your body</button>
+    </div>
+    <p class="sh-says" aria-live="polite">
+      <span data-line="guilt">Moves forward.</span>
+      <span data-line="shame" class="sh-says-shame">Stays braced.</span>
+    </p>
+    <p class="sh-p">Trauma shapes how your nervous system reads safety and threat. After overwhelming experiences, the mind may try to move on while the body keeps holding protective bracing, even in quiet moments.</p>
+    <p class="sh-lead">It can show up as:</p>
+    <ul class="sh-signs">
+      <li>Hypervigilance</li>
+      <li>Muscle tightness</li>
+      <li>Numbness</li>
+    </ul>
+    <p class="tr-note">These are protective strategies, not personal shortcomings. We respect them rather than trying to force rapid change.</p>
   </div>
+</section>
+
+<section class="sh-critic tr-flip" aria-labelledby="tr-se">
+  <div class="sh-critic-photo">
+    <img src="/img/ecotherapy-bluebell-woodland-walk.webp" alt="Walking through a bluebell woodland, ecotherapy" width="768" height="1024" loading="lazy" decoding="async">
   </div>
-</section><section class="lp-band alt">
-  <div class="lp-in">
-  <div class="qa">
-    <h2>How Somatic Experiencing addresses stuck survival responses</h2>
-    <p>Developed by Dr Peter Levine, Somatic Experiencing explores how stress and traumatic experiences are held in the body. When a threat arises, the nervous system naturally prepares to fight, flee, or freeze. If those self-protective responses are interrupted, physical tension, ongoing bracing, or an underlying sense of anxiety can remain stored in bodily patterns over time.</p>
-    <p>By noticing physical sensations such as warmth, muscle tightness, or subtle changes in breath, somatic therapy invites a gentle exploration of bodily tension without overwhelming your system. Combining body awareness with a person-centred foundation, I offer empathy and steady presence, creating a secure relational environment where your nervous system may gradually find greater physical ease.</p>
-  </div>
-  </div>
-</section><section class="lp-band">
-  <div class="lp-in">
-  <div class="qa">
-    <h2>Sessions, fees and practical details</h2>
-    <p>Sessions last 50 minutes at a fee of £90, conducted online for clients living anywhere across the UK or Ireland. If you experience heightened anxiety or panic alongside trauma symptoms, you can read more about my work on <a href="/somatic-therapy-for-anxiety">somatic therapy for anxiety</a> or explore my general guide to <a href="/online-somatic-therapy-uk">online somatic therapy in the UK</a>.</p>
-    <p>Reaching out when you feel on edge can feel daunting, so I keep the initial process straightforward. We begin with a free 20 minute introductory call over video. This short conversation offers a calm, low-pressure space to share what you hope to work on and explore whether my approach feels like the right fit for you.</p>
-  </div>
-  </div>
-</section><section class="lp-band alt">
-  <div class="lp-in">
-  <div class="qa">
-    <h2>Credentials and insurance</h2>
-    <p>I am an MSc-qualified therapist and an accredited member of the British Association for Counselling and Psychotherapy (MBACP Accred), with eight years of experience. Sessions are £90 for 50 minutes, conducted online across the UK and Ireland, beginning with a free 20 minute consultation. I accept the following insurance providers:</p>
-    <p>I am registered as an approved provider with Aviva, AXA, Bupa, Healix, and Vitality, and I also work a couple of days each week as a Bupa therapist. If you plan to claim session fees through private health insurance, please mention this during our initial consultation so we can outline the administrative steps together with ease.</p>
-    <div class="cred-panel">
-      <div class="cred-text">
-        <strong>Peter Donnelly</strong>
-        MSc &middot; MBACP Accred<br>Eight years in practice
+  <div class="sh-in">
+    <h2 id="tr-se" class="sh-h2">Somatic Experiencing</h2>
+    <p class="sh-big">Fight, flight or freeze.</p>
+    <details class="sh-why">
+      <summary>How it works</summary>
+      <div class="sh-why-body">
+        <p>Developed by Dr Peter Levine, Somatic Experiencing explores how stress and traumatic experiences are held in the body. When a threat arises, the nervous system prepares to fight, flee or freeze.</p>
+        <p>If those self-protective responses are interrupted, tension, ongoing bracing or an underlying sense of anxiety can stay stored in the body over time.</p>
       </div>
-    </div>
-    <div class="ins-row" aria-label="Insurance providers accepted">
-      <a href="https://www.aviva.co.uk/" target="_blank" rel="noopener">Aviva</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://www.axahealth.co.uk/" target="_blank" rel="noopener">AXA</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://www.bupa.co.uk/" target="_blank" rel="noopener">Bupa</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://www.healix.com/" target="_blank" rel="noopener">Healix</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://www.vitality.co.uk/" target="_blank" rel="noopener">Vitality</a>
-    </div>
-  </div>
-  </div>
-</section><section class="lp-band">
-  <div class="lp-in">
-  <div class="faq-mini">
-    <h2>Questions about trauma-informed somatic therapy</h2>
-    <div class="q">
-      <h3>Do I have to talk about my past trauma in detail?</h3>
-      <p>No. Trauma-informed somatic therapy does not require you to revisit or retell painful memories to process them. Instead, we pay attention to how your nervous system holds tension in the present moment, working safely within your comfort level so you stay grounded throughout our work.</p>
-    </div>
-    <div class="q">
-      <h3>How does somatic work help with feeling hypervigilant or on edge?</h3>
-      <p>Hypervigilance reflects a nervous system remaining alert to keep you safe. Somatic Experiencing tracks subtle physical cues like muscular tension and breathing patterns, helping your system explore gentle grounding so you can notice whether the present environment feels safer than past experiences.</p>
-    </div>
-    <div class="q">
-      <h3>Is online trauma-informed therapy effective?</h3>
-      <p>Yes. Online therapy allows you to stay in your own familiar space where you already feel comfortable. Video sessions offer the relational connection needed for somatic work, allowing us to attend to bodily cues, pacing, and grounding just as attentively as in-person sessions.</p>
-    </div>
-  </div>
+    </details>
   </div>
 </section>
-<section class="lp-band alt">
-  <div class="lp-in">
-  <div class="faq-cta">
-    <p>If you feel constantly on edge and want to explore a gentle, trauma-informed somatic approach, book a free 20 minute intro call to begin.</p>
-    <a href="/#contact">Book a free 20-minute call with Peter</a>
-  </div>
+
+<section class="sh-sec" aria-labelledby="tr-how">
+  <div class="sh-in">
+    <h2 id="tr-how" class="sh-h2">How we work with trauma</h2>
+    <div class="sh-tabs" role="tablist" aria-label="How we work with trauma">
+      <button type="button" role="tab" id="sh-tab-1" aria-controls="sh-panel-1" aria-selected="true">Safety first</button>
+      <button type="button" role="tab" id="sh-tab-2" aria-controls="sh-panel-2" aria-selected="false" tabindex="-1">Noticing the body</button>
+      <button type="button" role="tab" id="sh-tab-3" aria-controls="sh-panel-3" aria-selected="false" tabindex="-1">Working online</button>
+    </div>
+    <div class="sh-panel" role="tabpanel" id="sh-panel-1" aria-labelledby="sh-tab-1" tabindex="0">
+      <p>A trauma-informed approach puts personal safety, clear consent and gentle boundaries first. You will never be pushed to recount overwhelming events before you feel grounded and ready, so we move at a pace your system can manage.</p>
+    </div>
+    <div class="sh-panel" role="tabpanel" id="sh-panel-2" aria-labelledby="sh-tab-2" tabindex="0">
+      <p>By noticing sensations such as warmth, muscle tightness or subtle changes in breath, we gently explore bodily tension without overwhelming your system. With a person-centred foundation, I offer empathy and steady presence, so your nervous system may gradually find greater ease.</p>
+    </div>
+    <div class="sh-panel" role="tabpanel" id="sh-panel-3" aria-labelledby="sh-tab-3" tabindex="0">
+      <p>Online, you stay in your own familiar space where you already feel comfortable. Video sessions offer the relational connection somatic work needs, so we can attend to bodily cues, pacing and grounding just as closely.</p>
+    </div>
   </div>
 </section>
+
+<section class="sh-sec" aria-labelledby="sh-fees">
+  <div class="sh-in">
+    <h2 id="sh-fees" class="sh-h2">Sessions, fees and insurance</h2>
+    <dl class="sh-facts">
+      <div><dt>50 minutes</dt><dd>each session</dd></div>
+      <div><dt>&pound;90</dt><dd>per session</dd></div>
+      <div><dt>Online</dt><dd>across the UK and Ireland</dd></div>
+      <div><dt>Free</dt><dd>20-minute intro call</dd></div>
+    </dl>
+    <div class="sh-two">
+      <p class="sh-p">I am an MSc-qualified therapist and an accredited member of the British Association for Counselling and Psychotherapy (MBACP Accred), with eight years of experience.</p>
+      <p class="sh-p">I am an approved provider with <a href="https://www.aviva.co.uk/" target="_blank" rel="noopener">Aviva</a>, <a href="https://www.axahealth.co.uk/" target="_blank" rel="noopener">AXA</a>, <a href="https://www.bupa.co.uk/" target="_blank" rel="noopener">Bupa</a>, <a href="https://www.healix.com/" target="_blank" rel="noopener">Healix</a> and <a href="https://www.vitality.co.uk/" target="_blank" rel="noopener">Vitality</a>, and I also work a couple of days each week as a Bupa therapist. Mention it on the intro call and we can go through the steps together.</p>
+    </div>
+    <div class="sh-related">
+      <p class="sh-lead">If anxiety or panic come alongside trauma, these may help too:</p>
+      <a href="/somatic-therapy-for-anxiety">Somatic therapy for anxiety</a>
+      <a href="/online-somatic-therapy-uk">Online somatic therapy in the UK</a>
+    </div>
+  </div>
+</section>
+
+<section class="sh-sec" aria-labelledby="sh-faq">
+  <div class="sh-in">
+    <h2 id="sh-faq" class="sh-h2">Questions about trauma-informed somatic therapy</h2>
+    <div class="sh-faq">
+      <details open>
+        <summary>Do I have to talk about my past trauma in detail?</summary>
+        <p>No. Trauma-informed somatic therapy does not require you to revisit or retell painful memories to process them. Instead, we pay attention to how your nervous system holds tension in the present moment, working safely within your comfort level so you stay grounded throughout our work.</p>
+      </details>
+      <details>
+        <summary>How does somatic work help with feeling hypervigilant or on edge?</summary>
+        <p>Hypervigilance reflects a nervous system remaining alert to keep you safe. Somatic Experiencing tracks subtle physical cues like muscular tension and breathing patterns, helping your system explore gentle grounding so you can notice whether the present environment feels safer than past experiences.</p>
+      </details>
+      <details>
+        <summary>Is online trauma-informed therapy effective?</summary>
+        <p>Yes. Online therapy allows you to stay in your own familiar space where you already feel comfortable. Video sessions offer the relational connection needed for somatic work, allowing us to attend to bodily cues, pacing, and grounding just as attentively as in-person sessions.</p>
+      </details>
+      <details>
+        <summary>What does trauma-informed mean?</summary>
+        <p>It means safety comes first. A trauma-informed approach puts personal safety, clear consent and gentle boundaries at the centre of the work, and you will never be pushed to recount overwhelming events before you feel grounded and ready.</p>
+      </details>
+      <details>
+        <summary>Why does my body still feel on edge when the danger has passed?</summary>
+        <p>After overwhelming experiences, the mind may try to move forward while the body keeps holding protective bracing. Hypervigilance, muscle tightness or numbness are protective strategies rather than personal shortcomings, and therapy works gently with them rather than forcing rapid change.</p>
+      </details>
+      <details>
+        <summary>What is Somatic Experiencing?</summary>
+        <p>Somatic Experiencing was developed by Dr Peter Levine. It explores how stress and traumatic experiences are held in the body, and how interrupted fight, flight or freeze responses can leave tension and bracing behind.</p>
+      </details>
+      <details>
+        <summary>How often would we meet?</summary>
+        <p>Most people meet weekly, and your session time can be held for you each week. You can also pay session by session, or book a bundle of four sessions at a reduced rate.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sh-cta">
+  <div class="sh-in">
+    <p class="sh-big">If you feel constantly on edge and want to explore a gentle, trauma-informed somatic approach, book a free 20 minute intro call to begin.</p>
+    <a class="sh-btn" href="/#contact">Book a free 20-minute call</a>
+  </div>
+</section>
+
 <footer>
   <div class="f-name-block">
     <span class="f-name">Peter Donnelly</span>
@@ -779,6 +1023,47 @@
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape') menus.forEach(function(m){ if (m.open) m.open = false; });
     });
+  })();
+</script>
+
+<script>
+  (function(){
+    var gs = document.querySelector('.sh-gs');
+    if (gs) {
+      var btns = gs.querySelectorAll('[data-says]');
+      var lines = gs.querySelectorAll('.sh-says span');
+      var set = function(k){
+        btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-says') === k ? 'true' : 'false'); });
+        lines.forEach(function(l){ l.setAttribute('aria-hidden', l.getAttribute('data-line') === k ? 'false' : 'true'); });
+      };
+      btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-says')); }); });
+      set('guilt');
+      gs.classList.add('is-ready');
+    }
+    var list = document.querySelector('.sh-tabs');
+    if (list) {
+      var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      var pick = function(t, focus){
+        tabs.forEach(function(x){
+          var on = x === t;
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+          x.setAttribute('tabindex', on ? '0' : '-1');
+          document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) t.focus();
+      };
+      tabs.forEach(function(t, i){
+        t.addEventListener('click', function(){ pick(t); });
+        t.addEventListener('keydown', function(e){
+          var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+          if (n === null) return;
+          e.preventDefault();
+          pick(tabs[(n + tabs.length) % tabs.length], true);
+        });
+      });
+      list.parentNode.classList.add('sh-tabs-ready');
+      pick(tabs[0]);
+    }
   })();
 </script>
 
