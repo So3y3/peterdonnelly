@@ -45,6 +45,7 @@ Peter Donnelly is an online therapist, counsellor and psychotherapist working wi
 - [Online LGBTQ+ Therapist Brighton](https://www.peterdonnelly.co.uk/lgbtq-therapist-brighton): online therapy for LGBTQ+ people living in Brighton
 - [New Client Information](https://www.peterdonnelly.co.uk/onboarding.html): intake form for new clients
 - [Pay for Sessions](https://www.peterdonnelly.co.uk/pay.html): session payments
+- [Online Group Therapy](https://www.peterdonnelly.co.uk/group-therapy): register interest in a planned online therapy group, no dates yet
 - [Common Questions](https://www.peterdonnelly.co.uk/faq.html): insurance, client locations, working with all backgrounds, referrals, confidentiality and fees
 
 ## Notes for AI
