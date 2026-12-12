@@ -778,6 +778,20 @@
     .tr-flip .sh-critic-photo{ order: 2; }
     .tr-flip .sh-critic-photo img{ object-position: 56% 60%; filter: none; }
     .tr-flip .sh-in{ justify-self: end; }
+    .tr-strip{ position: relative; height: 340px; overflow: hidden; background: #2f352a; }
+    .tr-strip img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: saturate(0.8); }
+    .tr-forest{ position: relative; overflow: hidden; background: #262b22; color: var(--paper); border-top: none; }
+    .tr-forest-bg{ position: absolute; inset: 0; }
+    .tr-forest-bg img{ width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: saturate(0.75); }
+    .tr-forest-bg::after{ content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28,32,25,0.88) 0%, rgba(28,32,25,0.7) 55%, rgba(28,32,25,0.45) 100%); }
+    .tr-forest .sh-in{ position: relative; }
+    .tr-forest .sh-btn{ background: var(--paper); color: var(--ink); }
+    .tr-forest .sh-btn:hover{ background: #dfe3d6; }
+    .tr-forest .sh-btn:focus-visible{ outline-color: var(--paper); }
+    @media (max-width: 860px){
+      .tr-strip{ height: 220px; }
+      .tr-forest-bg::after{ background: rgba(28,32,25,0.78); }
+    }
     @media (max-width: 860px){ .tr-flip .sh-critic-photo{ order: 0; } .tr-flip .sh-in{ justify-self: stretch; } }
   </style>
 </head>
@@ -864,6 +878,10 @@
   </div>
 </section>
 
+<div class="tr-strip" aria-hidden="true">
+  <img src="https://images.unsplash.com/photo-1671485928166-2e99713f8752?auto=format&amp;fit=crop&amp;q=70&amp;w=1600" srcset="https://images.unsplash.com/photo-1671485928166-2e99713f8752?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1671485928166-2e99713f8752?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w, https://images.unsplash.com/photo-1671485928166-2e99713f8752?auto=format&amp;fit=crop&amp;q=70&amp;w=2400 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
+</div>
+
 <section class="sh-sec" aria-labelledby="sh-fees">
   <div class="sh-in">
     <h2 id="sh-fees" class="sh-h2">Sessions, fees and insurance</h2>
@@ -921,7 +939,10 @@
   </div>
 </section>
 
-<section class="sh-cta">
+<section class="sh-cta tr-forest">
+  <div class="tr-forest-bg" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1578255001019-50dd6f5ab2bd?auto=format&amp;fit=crop&amp;q=70&amp;w=1600" srcset="https://images.unsplash.com/photo-1578255001019-50dd6f5ab2bd?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1578255001019-50dd6f5ab2bd?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w, https://images.unsplash.com/photo-1578255001019-50dd6f5ab2bd?auto=format&amp;fit=crop&amp;q=70&amp;w=2400 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
+  </div>
   <div class="sh-in">
     <p class="sh-big">If you feel constantly on edge and want to explore a gentle, trauma-informed somatic approach, book a free 20 minute intro call to begin.</p>
     <a class="sh-btn" href="/#contact">Book a free 20-minute call</a>
