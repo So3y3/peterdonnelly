@@ -74,6 +74,38 @@
         "@type": "Answer",
         "text": "Online sessions take place over a secure video link, offering a private and comfortable space to discuss sensitive personal matters. Working online means you can join from home without travel stress, fitting therapy smoothly into your weekly routine."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "I am dreading going home for Christmas. Can therapy help?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That feeling is worth listening to. Relationship struggles often show up in the body, such as a knot in the stomach before visiting family. Individual sessions give you room to pause, notice what is happening for you and consider what boundaries with relatives might look like."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can therapy help if I am estranged from my family?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Family estrangement is one of the themes I work with. One to one, we can explore your feelings, boundaries and personal history at your own pace, without needing to manage anyone else's reactions in the room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I have to explain LGBTQ+ terms or my relationship structure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. As a gay therapist, I bring lived experience alongside professional training. You will never have to explain basic queer terms, cultural context or non-traditional relationship structures to me."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I come on my own if my partner is not in therapy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. I work exclusively with individuals one to one, so you do not need a partner or relative to attend. We focus on your own experience, your boundaries and what you want from your relationships."
+      }
     }
   ]
 }
@@ -581,6 +613,214 @@
         animation-duration: 0.01ms !important;
       }
     }
+
+    /* ── Side page layout, rebuilt Dec 2026 (shared with the shame page) ── */
+    .sh-sec{ border-top: 1px solid var(--rule); }
+    .sh-in{ max-width: 1080px; margin: 0 auto; padding: 96px 48px; }
+    .sh-h2{
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15;
+      letter-spacing: -0.01em; margin-bottom: 32px;
+    }
+    .sh-p{ font-size: 16px; line-height: 1.75; color: rgba(25,25,23,0.74); max-width: 560px; }
+    .sh-p a{ color: var(--ink); border-bottom: 1px solid var(--low); }
+    .sh-p a:hover{ border-color: var(--ink); }
+    .sh-lead{ font-size: 15px; line-height: 1.7; color: rgba(25,25,23,0.74); margin: 48px 0 18px; }
+
+    .sh-switch{ display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--low); border-radius: 999px; }
+    .sh-switch button{
+      font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase;
+      min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px;
+      background: transparent; color: rgba(25,25,23,0.7); cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .sh-switch button[aria-pressed="true"]{ background: var(--ink); color: var(--paper); }
+    .sh-says{
+      display: grid; margin: 44px 0 36px;
+      font-family: 'Fraunces', serif; font-weight: 200;
+      font-size: clamp(46px, 8.4vw, 124px); line-height: 1.02; letter-spacing: -0.025em;
+    }
+    .sh-says span{ display: block; }
+    .sh-says .sh-says-shame{ font-style: italic; color: var(--forest); }
+    .sh-gs.is-ready .sh-says span{ grid-area: 1 / 1; transition: opacity 0.35s ease; }
+    .sh-gs.is-ready .sh-says span[aria-hidden="true"]{ opacity: 0; visibility: hidden; }
+    .sh-signs{ list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+    .sh-signs li{
+      border-top: 1px solid var(--ink); padding-top: 16px;
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: 22px; line-height: 1.3;
+    }
+
+    .sh-critic{ background: var(--forest); color: var(--paper); }
+    .sh-big{
+      font-family: 'Fraunces', serif; font-weight: 200;
+      font-size: clamp(34px, 5vw, 66px); line-height: 1.08; letter-spacing: -0.015em; max-width: 860px;
+    }
+    .sh-critic .sh-big{ font-style: italic; }
+    .sh-why{ margin-top: 40px; max-width: 600px; }
+    .sh-why summary{
+      list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; min-height: 44px;
+      font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase;
+      border-bottom: 1px solid rgba(246,243,238,0.6);
+    }
+    .sh-why summary::-webkit-details-marker{ display: none; }
+    .sh-why summary::after{ content: '+'; font-size: 16px; transition: transform 0.25s ease; }
+    .sh-why[open] summary::after{ transform: rotate(45deg); }
+    .sh-why-body{ padding-top: 22px; }
+    .sh-why-body p{ font-size: 17px; line-height: 1.75; color: rgba(246,243,238,0.9); }
+    .sh-why-body p + p{ margin-top: 14px; }
+    .sh-critic .sh-h2{ color: rgba(246,243,238,0.85); }
+
+    .sh-tabs{ display: flex; flex-wrap: wrap; gap: 8px 28px; border-bottom: 1px solid var(--rule); margin-bottom: 32px; }
+    .sh-tabs button{
+      background: none; border: 0; cursor: pointer; min-height: 48px; margin-bottom: -1px;
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: 21px;
+      color: rgba(25,25,23,0.62); border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .sh-tabs button:hover{ color: var(--ink); }
+    .sh-tabs button[aria-selected="true"]{ color: var(--forest); font-style: italic; border-bottom-color: var(--forest); }
+    .sh-panel p{ font-size: 19px; line-height: 1.7; max-width: 640px; }
+    .sh-panel + .sh-panel{ margin-top: 24px; }
+    .sh-tabs-ready .sh-panel + .sh-panel{ margin-top: 0; }
+
+    .sh-facts{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin-bottom: 48px; }
+    .sh-facts div{ border-top: 1px solid var(--ink); padding-top: 16px; }
+    .sh-facts dt{ font-family: 'Fraunces', serif; font-weight: 300; font-size: 34px; line-height: 1.1; }
+    .sh-facts dd{ margin-top: 6px; font-size: 14px; color: rgba(25,25,23,0.7); }
+    .sh-two{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
+    .sh-related a{
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      max-width: 560px; min-height: 56px; border-top: 1px solid var(--rule);
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: 20px;
+      transition: color 0.2s ease;
+    }
+    .sh-related a:last-child{ border-bottom: 1px solid var(--rule); }
+    .sh-related a::after{ content: '\2197'; font-family: 'Geist Mono', monospace; font-size: 14px; color: rgba(25,25,23,0.55); }
+    .sh-related a:hover{ color: var(--forest); }
+
+    .sh-faq{ max-width: 760px; border-bottom: 1px solid var(--rule); }
+    .sh-faq details{ border-top: 1px solid var(--rule); }
+    .sh-faq summary{
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      min-height: 64px; padding: 14px 0;
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: 21px; line-height: 1.3;
+    }
+    .sh-faq summary::-webkit-details-marker{ display: none; }
+    .sh-faq summary::after{ content: '+'; font-family: 'Geist Mono', monospace; font-size: 18px; color: rgba(25,25,23,0.6); transition: transform 0.25s ease; }
+    .sh-faq details[open] summary::after{ transform: rotate(45deg); }
+    .sh-faq details p{ padding: 0 0 26px; max-width: 640px; font-size: 16px; line-height: 1.75; color: rgba(25,25,23,0.74); }
+
+    .sh-cta{ border-top: 1px solid var(--rule); }
+    .sh-cta .sh-in{ padding-top: 104px; padding-bottom: 120px; }
+    .sh-cta .sh-big{ font-size: clamp(30px, 4.2vw, 54px); }
+    .sh-btn{
+      display: inline-flex; align-items: center; min-height: 52px; margin-top: 40px; padding: 0 28px;
+      background: var(--ink); color: var(--paper);
+      font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase;
+      transition: background 0.2s ease;
+    }
+    .sh-btn:hover{ background: var(--forest); }
+
+    .sh-switch button:focus-visible, .sh-tabs button:focus-visible, .sh-panel:focus-visible,
+    .sh-why summary:focus-visible, .sh-faq summary:focus-visible, .sh-related a:focus-visible, .sh-btn:focus-visible, .sh-p a:focus-visible{
+      outline: 2px solid var(--forest); outline-offset: 4px;
+    }
+    .sh-critic .sh-why summary:focus-visible{ outline-color: var(--paper); }
+
+    @media (max-width: 860px){
+      .sh-in{ padding: 64px 22px; }
+      .sh-signs{ grid-template-columns: 1fr; gap: 20px; }
+      .sh-facts{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+      .sh-two{ grid-template-columns: 1fr; }
+      .sh-tabs{ gap: 0 22px; }
+      .sh-tabs button{ font-size: 18px; }
+      .sh-facts dt{ font-size: 27px; }
+    }
+
+    /* Hero matches the homepage: full-height split, same photo crop */
+    .lp-hero{ min-height: 100svh; }
+    .lp-hero-text{ padding: 100px 56px 80px 48px; }
+    .lp-hero h1{ font-size: clamp(42px, 5.2vw, 74px); line-height: 1.1; font-style: normal; font-weight: 200; margin: 0; }
+    .lp-hero .lede{ font-size: 14.5px; max-width: 360px; margin-top: 32px; color: rgba(25,25,23,0.66); }
+    .lp-hero-photo img{ object-position: 50% 30%; }
+
+    /* Paper grain over the whole page */
+    body::after{
+      content: ''; position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Inner critic: woodland photo beside the forest panel */
+    .sh-critic{ display: grid; grid-template-columns: 1fr 1fr; }
+    .sh-critic-photo{ position: relative; min-height: 620px; overflow: hidden; }
+    .sh-critic-photo img{
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 68% 74%; filter: saturate(0.85);
+    }
+    .sh-critic .sh-in{ margin: 0; max-width: 620px; align-self: center; }
+
+    @media (max-width: 860px){
+      .lp-hero{ min-height: auto; }
+      .lp-hero-photo{ height: 110vw; max-height: 560px; }
+      .lp-hero-photo img{ object-position: 50% 58%; }
+      .lp-hero-text{ padding: 44px 24px 60px; }
+      .lp-hero h1{ font-size: clamp(36px, 9vw, 54px); }
+      .sh-critic{ grid-template-columns: 1fr; }
+      .sh-critic-photo{ min-height: 0; height: 78vw; max-height: 460px; }
+      .sh-critic-photo img{ object-position: 70% 80%; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .sh-says span, .sh-switch button, .sh-why summary::after, .sh-faq summary::after{ transition: none !important; }
+    }
+
+    /* Trauma page extras */
+    .tr-note{ margin-top: 28px; font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; font-size: 20px; line-height: 1.45; color: var(--forest); max-width: 560px; }
+    .tr-flip .sh-critic-photo{ order: 2; }
+    .tr-flip .sh-critic-photo img{ object-position: 56% 60%; filter: none; }
+    .tr-flip .sh-in{ justify-self: end; }
+    .tr-strip{ position: relative; height: 340px; overflow: hidden; background: #2f352a; }
+    .tr-strip img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: saturate(0.8); }
+    .tr-forest{ position: relative; overflow: hidden; background: #262b22; color: var(--paper); border-top: none; }
+    .tr-forest-bg{ position: absolute; inset: 0; }
+    .tr-forest-bg img{ width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: saturate(0.75); }
+    .tr-forest-bg::after{ content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28,32,25,0.88) 0%, rgba(28,32,25,0.7) 55%, rgba(28,32,25,0.45) 100%); }
+    .tr-forest .sh-in{ position: relative; }
+    .tr-forest .sh-btn{ background: var(--paper); color: var(--ink); }
+    .tr-forest .sh-btn:hover{ background: #dfe3d6; }
+    .tr-forest .sh-btn:focus-visible{ outline-color: var(--paper); }
+    @media (max-width: 860px){
+      .tr-strip{ height: 220px; }
+      .tr-forest-bg::after{ background: rgba(28,32,25,0.78); }
+    }
+    @media (max-width: 860px){ .tr-flip .sh-critic-photo{ order: 0; } .tr-flip .sh-in{ justify-self: stretch; } }
+
+    /* Relationships page extras */
+    .rf-lead{ margin-top: 0; }
+    .rf-pick{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 64px; align-items: start; }
+    .rf-list{ display: flex; flex-direction: column; border-bottom: 1px solid var(--rule); }
+    .rf-list button{
+      text-align: left; background: none; border: 0; border-top: 1px solid var(--rule); cursor: pointer;
+      min-height: 64px; padding: 14px 0;
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: 24px; line-height: 1.25;
+      color: rgba(25,25,23,0.62); transition: color 0.2s ease, padding 0.25s ease;
+    }
+    .rf-list button:hover{ color: var(--ink); }
+    .rf-list button[aria-selected="true"]{ color: var(--forest); font-style: italic; padding-left: 14px; }
+    .rf-list button:focus-visible{ outline: 2px solid var(--forest); outline-offset: 4px; }
+    .rf-panels{ padding-top: 14px; min-height: 150px; }
+    .rf-photo img{ object-position: 50% 38%; filter: none; }
+    .rf-quote{
+      font-family: 'Fraunces', serif; font-weight: 200; font-style: italic; color: var(--forest);
+      font-size: clamp(34px, 5.4vw, 72px); line-height: 1.06; letter-spacing: -0.02em;
+      max-width: 820px; margin-bottom: 32px;
+    }
+    @media (max-width: 860px){
+      .rf-pick{ grid-template-columns: 1fr; }
+      .rf-list button{ font-size: 21px; }
+      .rf-panels{ min-height: 0; padding-top: 4px; }
+      .rf-photo img{ object-position: 50% 30%; }
+    }
+    @media (prefers-reduced-motion: reduce){ .rf-list button{ transition: none; } }
   </style>
 </head>
 <body>
@@ -599,7 +839,7 @@
   <div class="lp-hero-text">
     <span class="mono-label">LGBTQ+ Relationships and Family</span>
     <h1>Individual therapy for LGBTQ+ <em>relationships and family.</em></h1>
-    <p class="lede">When family dynamics or relationship patterns feel heavy, traditional counselling models do not always reflect queer lives. I offer individual online therapy for LGBTQ+ adults across the UK, providing a steady space to explore these connections at your own pace.</p>
+    <p class="lede">When family dynamics or relationship patterns feel heavy, traditional counselling does not always reflect queer lives. I offer individual online therapy for LGBTQ+ adults across the UK, a steady space to explore these connections at your own pace.</p>
     <a class="lp-cta" href="/#contact">Book a free intro call &rarr;</a>
   </div>
   <div class="lp-hero-photo">
@@ -607,82 +847,129 @@
   </div>
 </section>
 
-<section class="lp-band">
-  <div class="lp-in">
-  <div class="qa">
-    <h2>Exploring relationship and family dynamics individually</h2>
-    <p>Many people seeking support for relationship or family difficulties wonder if they need to attend therapy together with a partner or relative. I work exclusively with individuals one to one. Focusing on your individual experience can allow us to explore your feelings, boundaries, and personal history without needing to manage another person's reactions in the room.</p>
-    <p>Whether you are dealing with family estrangement, disapproval after coming out, or recurring struggles in dating and intimacy, individual sessions give you room to pause and reflect. We can look closely at old attachment patterns, emotional expectations, and communication habits, supporting you to reflect on what feels important in your connections with others.</p>
-  </div>
-  </div>
-</section><section class="lp-band alt">
-  <div class="lp-in">
-  <div class="qa">
-    <h2>An affirming, relational and body aware approach</h2>
-    <p>As a gay therapist, I bring lived experience alongside professional training to our sessions. You will never have to explain basic queer terms, cultural context, or non-traditional relationship structures to me. That foundational understanding means we can focus directly on what matters most to you, building a warm and non-judgmental therapeutic relationship.</p>
-    <p>My practice combines person-centred counselling with somatic principles. Relationship struggles often manifest physically, such as a knot in the stomach before visiting family or tension during conflict with a partner. By noticing these bodily cues alongside your thoughts, sessions can support your system to settle while exploring how you might establish clearer emotional boundaries.</p>
-  </div>
-  </div>
-</section><section class="lp-band">
-  <div class="lp-in">
-  <div class="qa">
-    <h2>Sessions, fees and getting started</h2>
-    <p>Individual therapy sessions are held online across the UK and Ireland, lasting 50 minutes at a fee of £90 per session. The first step is a free 20-minute introductory call, which gives us a chance to meet, talk about what you hope to gain from therapy, and see if we feel like a good match.</p>
-    <p>If you want to read more about my broader work with the community, you can explore my page on <a href="/lgbtq-affirming-therapy">LGBTQ+ affirming therapy</a>. For men seeking targeted support around identity and relationships, my page on <a href="/online-therapy-for-gay-men">online therapy for gay men</a> explains that focus, while my guide on <a href="/therapy-for-shame-and-self-esteem">therapy for shame and self-esteem</a> looks at inner confidence.</p>
-  </div>
-  </div>
-</section><section class="lp-band alt">
-  <div class="lp-in">
-  <div class="qa">
-    <h2>Credentials and health insurance</h2>
-    <p>I hold a Master of Science degree in counselling and psychotherapy, and I am an accredited member of the British Association for Counselling and Psychotherapy (MBACP Accred). Drawing on eight years of dedicated clinical experience supporting adult clients through complex family dynamics, estrangement, and personal relationship concerns, I accept the following insurance providers:</p>
-    <p>If you plan to use private health insurance for our sessions, please check your policy details regarding outpatient mental health coverage before our initial meeting. You can mention your insurance provider during our free 20-minute introductory call, and I can answer any questions you have about the claim process or session bookings.</p>
-    <div class="cred-panel">
-      <div class="cred-text">
-        <strong>Peter Donnelly</strong>
-        MSc &middot; MBACP Accred<br>Eight years in practice
+<section class="sh-sec" aria-labelledby="rf-what">
+  <div class="sh-in">
+    <h2 id="rf-what" class="sh-h2">Exploring relationship and family dynamics individually</h2>
+    <p class="sh-lead rf-lead">What feels heavy right now?</p>
+    <div class="rf-pick">
+      <div class="rf-list" role="tablist" aria-label="What feels heavy right now" aria-orientation="vertical">
+        <button type="button" role="tab" id="rf-t1" aria-controls="rf-p1" aria-selected="true">Family estrangement</button>
+        <button type="button" role="tab" id="rf-t2" aria-controls="rf-p2" aria-selected="false" tabindex="-1">Disapproval after coming out</button>
+        <button type="button" role="tab" id="rf-t3" aria-controls="rf-p3" aria-selected="false" tabindex="-1">Dating and intimacy</button>
+      </div>
+      <div class="rf-panels">
+        <div class="sh-panel" role="tabpanel" id="rf-p1" aria-labelledby="rf-t1" tabindex="0">
+          <p>Individual sessions give you room to pause and reflect. We can consider boundaries with relatives, and old family roles that may no longer suit you in adulthood.</p>
+        </div>
+        <div class="sh-panel" role="tabpanel" id="rf-p2" aria-labelledby="rf-t2" tabindex="0">
+          <p>We can explore coming out to family and managing tension or disapproval. One to one, you can look at your feelings, boundaries and personal history without needing to manage another person's reactions in the room.</p>
+        </div>
+        <div class="sh-panel" role="tabpanel" id="rf-p3" aria-labelledby="rf-t3" tabindex="0">
+          <p>For recurring struggles in dating and intimacy, we can look closely at old attachment patterns, emotional expectations and communication habits, and at what feels important in your connections with others.</p>
+        </div>
       </div>
     </div>
-    <div class="ins-row" aria-label="Insurance providers accepted">
-      <a href="https://www.aviva.co.uk/" target="_blank" rel="noopener">Aviva</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://www.axahealth.co.uk/" target="_blank" rel="noopener">AXA</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://www.bupa.co.uk/" target="_blank" rel="noopener">Bupa</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://www.healix.com/" target="_blank" rel="noopener">Healix</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://www.vitality.co.uk/" target="_blank" rel="noopener">Vitality</a>
-    </div>
-  </div>
-  </div>
-</section><section class="lp-band">
-  <div class="lp-in">
-  <div class="faq-mini">
-    <h2>Questions about LGBTQ+ relationship and family therapy</h2>
-    <div class="q">
-      <h3>Do you offer couples counselling or family therapy sessions?</h3>
-      <p>No, I work exclusively with individuals one to one. Rather than hosting joint sessions with partners or family members, we use individual therapy to help you explore your own emotions, consider healthy boundaries, process past dynamics, and reflect on what you want from your relationships.</p>
-    </div>
-    <div class="q">
-      <h3>What kind of family issues can we talk about in individual sessions?</h3>
-      <p>We can explore any relationship difficulty that affects your wellbeing. Common themes include coming out to family, managing tension or disapproval, navigating family estrangement, considering boundaries with relatives, or reflecting on old relational roles that may no longer suit you in adulthood.</p>
-    </div>
-    <div class="q">
-      <h3>How do online sessions work for relationship concerns?</h3>
-      <p>Online sessions take place over a secure video link, offering a private and comfortable space to discuss sensitive personal matters. Working online means you can join from home without travel stress, fitting therapy smoothly into your weekly routine.</p>
-    </div>
-  </div>
+    <p class="tr-note">I work exclusively with individuals, one to one. You do not need to attend with a partner or relative.</p>
   </div>
 </section>
-<section class="lp-band alt">
-  <div class="lp-in">
-  <div class="faq-cta">
-    <p>Ready to explore your relationship or family concerns in a supportive individual space? Book a free 20 minute call to discuss how we can work together.</p>
-    <a href="/#contact">Book a free 20-minute call with Peter</a>
+
+<section class="sh-critic" aria-labelledby="rf-affirm">
+  <div class="sh-critic-photo rf-photo">
+    <img src="/img/peter-donnelly-bluebell-wood.webp" alt="Peter Donnelly laughing in a bluebell wood" width="1200" height="1600" loading="lazy" decoding="async">
   </div>
+  <div class="sh-in">
+    <h2 id="rf-affirm" class="sh-h2">An affirming approach</h2>
+    <p class="sh-big">You will never have to explain.</p>
+    <details class="sh-why">
+      <summary>What that means</summary>
+      <div class="sh-why-body">
+        <p>As a gay therapist, I bring lived experience alongside professional training. You will never have to explain basic queer terms, cultural context or non-traditional relationship structures to me.</p>
+        <p>That understanding means we can focus directly on what matters most to you, in a warm and non-judgmental therapeutic relationship.</p>
+      </div>
+    </details>
   </div>
 </section>
+
+<section class="sh-sec" aria-labelledby="rf-body">
+  <div class="sh-in">
+    <h2 id="rf-body" class="sh-h2">A relational and body aware approach</h2>
+    <p class="rf-quote">A knot in the stomach before visiting family.</p>
+    <p class="sh-p">Relationship struggles often show up physically, like that knot, or tension during conflict with a partner. My practice combines person-centred counselling with somatic principles. By noticing these bodily cues alongside your thoughts, sessions can support your system to settle while you explore clearer emotional boundaries.</p>
+  </div>
+</section>
+
+<div class="tr-strip" aria-hidden="true">
+  <img src="https://images.unsplash.com/photo-1604038706886-0befcbbb273c?auto=format&amp;fit=crop&amp;q=70&amp;w=1600" srcset="https://images.unsplash.com/photo-1604038706886-0befcbbb273c?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1604038706886-0befcbbb273c?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w, https://images.unsplash.com/photo-1604038706886-0befcbbb273c?auto=format&amp;fit=crop&amp;q=70&amp;w=2400 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
+</div>
+
+<section class="sh-sec" aria-labelledby="sh-fees">
+  <div class="sh-in">
+    <h2 id="sh-fees" class="sh-h2">Sessions, fees and getting started</h2>
+    <dl class="sh-facts">
+      <div><dt>50 minutes</dt><dd>each session</dd></div>
+      <div><dt>&pound;90</dt><dd>per session</dd></div>
+      <div><dt>Online</dt><dd>across the UK and Ireland</dd></div>
+      <div><dt>Free</dt><dd>20-minute intro call</dd></div>
+    </dl>
+    <div class="sh-two">
+      <p class="sh-p">I hold a Master of Science degree in counselling and psychotherapy and am an accredited member of the British Association for Counselling and Psychotherapy (MBACP Accred), with eight years of clinical experience.</p>
+      <p class="sh-p">I accept <a href="https://www.aviva.co.uk/" target="_blank" rel="noopener">Aviva</a>, <a href="https://www.axahealth.co.uk/" target="_blank" rel="noopener">AXA</a>, <a href="https://www.bupa.co.uk/" target="_blank" rel="noopener">Bupa</a>, <a href="https://www.healix.com/" target="_blank" rel="noopener">Healix</a> and <a href="https://www.vitality.co.uk/" target="_blank" rel="noopener">Vitality</a>. Check your policy's outpatient mental health cover, and mention your insurer on the intro call.</p>
+    </div>
+    <div class="sh-related">
+      <p class="sh-lead">You might also find these helpful:</p>
+      <a href="/lgbtq-affirming-therapy">LGBTQ+ affirming therapy</a>
+      <a href="/online-therapy-for-gay-men">Online therapy for gay men</a>
+      <a href="/therapy-for-shame-and-self-esteem">Therapy for shame and self-esteem</a>
+    </div>
+  </div>
+</section>
+
+<section class="sh-sec" aria-labelledby="sh-faq">
+  <div class="sh-in">
+    <h2 id="sh-faq" class="sh-h2">Questions about LGBTQ+ relationship and family therapy</h2>
+    <div class="sh-faq">
+      <details open>
+        <summary>Do you offer couples counselling or family therapy sessions?</summary>
+        <p>No, I work exclusively with individuals one to one. Rather than hosting joint sessions with partners or family members, we use individual therapy to help you explore your own emotions, consider healthy boundaries, process past dynamics, and reflect on what you want from your relationships.</p>
+      </details>
+      <details>
+        <summary>What kind of family issues can we talk about in individual sessions?</summary>
+        <p>We can explore any relationship difficulty that affects your wellbeing. Common themes include coming out to family, managing tension or disapproval, navigating family estrangement, considering boundaries with relatives, or reflecting on old relational roles that may no longer suit you in adulthood.</p>
+      </details>
+      <details>
+        <summary>How do online sessions work for relationship concerns?</summary>
+        <p>Online sessions take place over a secure video link, offering a private and comfortable space to discuss sensitive personal matters. Working online means you can join from home without travel stress, fitting therapy smoothly into your weekly routine.</p>
+      </details>
+      <details>
+        <summary>I am dreading going home for Christmas. Can therapy help?</summary>
+        <p>That feeling is worth listening to. Relationship struggles often show up in the body, such as a knot in the stomach before visiting family. Individual sessions give you room to pause, notice what is happening for you and consider what boundaries with relatives might look like.</p>
+      </details>
+      <details>
+        <summary>Can therapy help if I am estranged from my family?</summary>
+        <p>Yes. Family estrangement is one of the themes I work with. One to one, we can explore your feelings, boundaries and personal history at your own pace, without needing to manage anyone else's reactions in the room.</p>
+      </details>
+      <details>
+        <summary>Will I have to explain LGBTQ+ terms or my relationship structure?</summary>
+        <p>No. As a gay therapist, I bring lived experience alongside professional training. You will never have to explain basic queer terms, cultural context or non-traditional relationship structures to me.</p>
+      </details>
+      <details>
+        <summary>Can I come on my own if my partner is not in therapy?</summary>
+        <p>Yes. I work exclusively with individuals one to one, so you do not need a partner or relative to attend. We focus on your own experience, your boundaries and what you want from your relationships.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sh-cta tr-forest">
+  <div class="tr-forest-bg" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1508246325515-244d9d3a2b08?auto=format&amp;fit=crop&amp;q=70&amp;w=1600" srcset="https://images.unsplash.com/photo-1508246325515-244d9d3a2b08?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1508246325515-244d9d3a2b08?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w, https://images.unsplash.com/photo-1508246325515-244d9d3a2b08?auto=format&amp;fit=crop&amp;q=70&amp;w=2400 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="sh-in">
+    <p class="sh-big">Ready to explore your relationship or family concerns in a supportive individual space? Book a free 20 minute call to discuss how we can work together.</p>
+    <a class="sh-btn" href="/#contact">Book a free 20-minute call</a>
+  </div>
+</section>
+
 <footer>
   <div class="f-name-block">
     <span class="f-name">Peter Donnelly</span>
@@ -778,6 +1065,36 @@
     });
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape') menus.forEach(function(m){ if (m.open) m.open = false; });
+    });
+  })();
+</script>
+
+<script>
+  (function(){
+    document.querySelectorAll('[role="tablist"]').forEach(function(list){
+      var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      var vertical = list.getAttribute('aria-orientation') === 'vertical';
+      var pick = function(t, focus){
+        tabs.forEach(function(x){
+          var on = x === t;
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+          x.setAttribute('tabindex', on ? '0' : '-1');
+          document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) t.focus();
+      };
+      tabs.forEach(function(t, i){
+        t.addEventListener('click', function(){ pick(t); });
+        t.addEventListener('keydown', function(e){
+          var next = vertical ? 'ArrowDown' : 'ArrowRight', prev = vertical ? 'ArrowUp' : 'ArrowLeft';
+          var n = e.key === next ? i + 1 : e.key === prev ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+          if (n === null) return;
+          e.preventDefault();
+          pick(tabs[(n + tabs.length) % tabs.length], true);
+        });
+      });
+      list.parentNode.classList.add('sh-tabs-ready');
+      pick(tabs[0]);
     });
   })();
 </script>
