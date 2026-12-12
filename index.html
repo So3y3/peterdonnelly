@@ -398,32 +398,27 @@
     .fee-more:hover{ color: var(--ink); border-color: var(--mid); }
     .ins-line{ margin-top: 8px; }
     .ins-links{
-      margin-top: 14px;
-      max-width: 420px;
+      margin-top: 8px;
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      padding: 14px 0 12px;
-      row-gap: 8px;
+      align-items: center;
+      gap: 7px;
     }
     .ins-links a{
-      font-family: 'Fraunces', serif;
-      font-weight: 300;
-      font-size: 19px;
-      line-height: 1.2;
-      letter-spacing: -0.005em;
-      color: var(--ink);
+      font-family: 'Geist Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--mid);
       text-decoration: none;
-      padding: 0 16px;
-      border-left: 1px solid var(--rule);
-      transition: color 0.2s ease;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .ins-links a:first-child{ padding-left: 0; border-left: none; }
-    .ins-links a:hover{ color: var(--forest); font-style: italic; }
-    @media (max-width: 480px){
-      .ins-links a{ font-size: 17px; padding: 0 12px; }
+    .ins-links a:hover{ color: var(--ink); border-bottom-color: var(--low); }
+    .ins-links span{
+      font-family: 'Geist Mono', monospace;
+      font-size: 9px;
+      color: var(--low);
     }
     @media (min-width: 900px){
       .ins-line{ margin-top: 18px; }
@@ -927,9 +922,13 @@
       <span class="mono-label reveal d2 ins-line lbl-strong" style="margin-bottom:0;">I accept the following insurance providers</span>
       <div class="ins-links reveal d2" aria-label="Insurance providers accepted">
         <a href="https://www.aviva.co.uk/" target="_blank" rel="noopener">Aviva</a>
+        <span aria-hidden="true">&middot;</span>
         <a href="https://www.axahealth.co.uk/" target="_blank" rel="noopener">AXA</a>
+        <span aria-hidden="true">&middot;</span>
         <a href="https://www.bupa.co.uk/" target="_blank" rel="noopener">Bupa</a>
+        <span aria-hidden="true">&middot;</span>
         <a href="https://www.healix.com/" target="_blank" rel="noopener">Healix</a>
+        <span aria-hidden="true">&middot;</span>
         <a href="https://www.vitality.co.uk/" target="_blank" rel="noopener">Vitality</a>
       </div>
     </div>
