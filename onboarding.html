@@ -133,6 +133,25 @@
       text-transform: uppercase; color: var(--ink);
       margin-bottom: 8px; line-height: 1.5;
     }
+    /* Small "i" with a note that opens on hover, focus or tap */
+    .has-tip { position: relative; }
+    .info-tip { display: inline-block; margin-left: 8px; vertical-align: middle; }
+    .info-btn {
+      width: 17px; height: 17px; border-radius: 50%;
+      border: 1px solid var(--mid); background: transparent; color: var(--mid);
+      font-family: 'Fraunces', serif; font-style: italic; font-size: 11px; line-height: 15px;
+      text-transform: none; letter-spacing: 0; padding: 0; cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .info-btn:hover, .info-btn:focus-visible, .info-tip.open .info-btn { color: var(--forest); border-color: var(--forest); outline: none; }
+    .info-note {
+      display: none; position: absolute; left: 0; top: calc(100% + 2px); z-index: 5;
+      width: 280px; max-width: 100%; padding: 12px 14px;
+      background: var(--paper); border: 1px solid var(--rule-solid);
+      font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 300;
+      letter-spacing: 0.04em; text-transform: none; line-height: 1.7; color: var(--ink);
+    }
+    .info-tip:hover .info-note, .info-tip:focus-within .info-note, .info-tip.open .info-note { display: block; }
     .field-hint {
       font-size: 9px; letter-spacing: 0.06em;
       color: var(--low); margin-top: 6px; line-height: 1.6;
@@ -447,6 +466,19 @@
       </div>
     </div>
 
+    <div class="form-section">
+      <div class="section-label">Health insurance (optional)</div>
+      <div class="field">
+        <span class="field-label has-tip">Insurance membership number
+          <span class="info-tip" id="ins-tip">
+            <button type="button" class="info-btn" aria-label="Which insurers I work with" aria-describedby="ins-note" onclick="document.getElementById('ins-tip').classList.toggle('open')">i</button>
+            <span class="info-note" id="ins-note" role="tooltip">I work with Aviva, AXA, Bupa, Healix and Vitality. If you're paying for sessions yourself, leave this blank.</span>
+          </span>
+        </span>
+        <input type="text" id="ins-number" placeholder="Insurer and number, if you have one" autocomplete="off">
+      </div>
+    </div>
+
     <div class="btn-row">
       <button class="btn" onclick="validateStep2()">Continue <span class="hint">↵</span></button>
       <button class="btn btn-ghost" onclick="goTo(1)">Back</button>
@@ -626,6 +658,7 @@
   <input type="hidden" name="phone" id="f-phone">
   <input type="hidden" name="address" id="f-address">
   <input type="hidden" name="session_location" id="f-location">
+  <input type="hidden" name="insurance_membership_number" id="f-ins">
   <input type="hidden" name="gp_details" id="f-gp">
   <input type="hidden" name="health_notes" id="f-health">
   <input type="hidden" name="emergency_contact_name" id="f-ec-name">
@@ -757,6 +790,7 @@
     document.getElementById('f-phone').value = document.getElementById('phone').value;
     document.getElementById('f-address').value = document.getElementById('address').value;
     document.getElementById('f-location').value = loc;
+    document.getElementById('f-ins').value = document.getElementById('ins-number').value.trim() || 'Not given';
     document.getElementById('f-gp').value = document.getElementById('gp').value;
     document.getElementById('f-health').value = document.getElementById('health').value;
     document.getElementById('f-ec-name').value = document.getElementById('ec-name').value;
