@@ -274,7 +274,7 @@
 
     /* INSURANCE LINE (between cards and notice) */
     .pay-ins {
-      padding: 8px 48px 0;
+      padding: 16px 48px 44px;
       max-width: 1100px;
       margin: 0 auto;
       width: 100%;
@@ -286,8 +286,11 @@
       font-weight: 300;
       line-height: 1.65;
     }
+    .pay-ins-label { display: block; margin-bottom: 8px; }
     .pay-ins-text a {
-      color: var(--mid);
+      color: var(--ink);
+      font-weight: 400;
+      font-size: 15px;
       text-decoration: none;
       border-bottom: 1px solid var(--low);
       transition: color 0.2s ease, border-color 0.2s ease;
@@ -642,7 +645,7 @@
 </section>
 
 <div class="pay-ins reveal">
-  <p class="pay-ins-text">I accept the following insurance providers &nbsp;&middot;&nbsp;
+  <p class="pay-ins-text"><span class="pay-ins-label">I accept the following insurance providers</span>
     <a href="https://www.aviva.co.uk/" target="_blank" rel="noopener">Aviva</a> &middot;
     <a href="https://www.axahealth.co.uk/" target="_blank" rel="noopener">AXA</a> &middot;
     <a href="https://www.bupa.co.uk/" target="_blank" rel="noopener">Bupa</a> &middot;
