@@ -13,6 +13,12 @@ export default {
       return Response.redirect("https://www.peterdonnelly.co.uk" + url.pathname + url.search, 301);
     }
 
+    // Photos were renamed on 12 Dec 2026. Old addresses still work and point to the new files.
+    const movedPhoto = MOVED_PHOTOS[url.pathname];
+    if (movedPhoto) {
+      return Response.redirect("https://www.peterdonnelly.co.uk" + movedPhoto, 301);
+    }
+
     let path = url.pathname;
 
     if (path === "/") {
@@ -40,3 +46,10 @@ const NOT_FOUND = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Page not found | Peter Donnelly</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif;background:#f7f4ef;color:#2b2b2b;text-align:center;padding:24px}a{color:inherit}</style>
 </head><body><main><h1>Page not found</h1><p>That page does not exist. <a href="/">Back to the home page</a></p></main></body></html>`;
+
+const MOVED_PHOTOS = {
+  "/img/peter_photo.webp": "/img/peter-donnelly-online-counsellor-psychotherapist.webp",
+  "/img/peter_photo_desktop.webp": "/img/peter-donnelly-online-counsellor-psychotherapist-wide.webp",
+  "/img/about_photo.webp": "/img/ecotherapy-bluebell-woodland-walk.webp",
+  "/img/about_photo.jpg": "/img/ecotherapy-bluebell-woodland-walk.jpg",
+};
