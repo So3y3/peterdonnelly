@@ -1,0 +1,12 @@
+# Files that are not part of the public website
+.git
+.github
+.assetsignore
+.wrangler
+node_modules
+cloudflare
+wrangler.jsonc
+vercel.json
+README.md
+CLAUDE.md
+.gitignore

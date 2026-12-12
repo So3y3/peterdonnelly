@@ -1,0 +1,36 @@
+// Peter Donnelly site on Cloudflare.
+// Keeps every page address exactly as it was on Vercel:
+//   /                -> index.html
+//   /some-page       -> some-page.html
+//   /faq.html etc.   -> served as they are (Cloudflare does this before this code runs)
+// Anything else is a normal "not found".
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    let path = url.pathname;
+
+    if (path === "/") {
+      path = "/index.html";
+    } else if (!path.endsWith("/") && !path.split("/").pop().includes(".")) {
+      path = path + ".html";
+    } else {
+      return env.ASSETS.fetch(request);
+    }
+
+    const target = new URL(path + url.search, url.origin);
+    const response = await env.ASSETS.fetch(new Request(target, request));
+    if (response.status !== 404) return response;
+
+    // Simple "not found" page so a mistyped address is not a blank screen.
+    return new Response(NOT_FOUND, {
+      status: 404,
+      headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" },
+    });
+  },
+};
+
+const NOT_FOUND = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Page not found | Peter Donnelly</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif;background:#f7f4ef;color:#2b2b2b;text-align:center;padding:24px}a{color:inherit}</style>
+</head><body><main><h1>Page not found</h1><p>That page does not exist. <a href="/">Back to the home page</a></p></main></body></html>`;

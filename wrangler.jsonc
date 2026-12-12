@@ -1,0 +1,13 @@
+{
+  // Cloudflare settings for peterdonnelly.co.uk (plain HTML site, no build step).
+  "name": "peterdonnelly",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    // "none" = do not rename or redirect .html pages. Addresses stay as they were on Vercel.
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}
