@@ -7,6 +7,12 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // The site lives on www. Send the bare domain there, keeping the page and any query.
+    if (url.hostname === "peterdonnelly.co.uk") {
+      return Response.redirect("https://www.peterdonnelly.co.uk" + url.pathname + url.search, 301);
+    }
+
     let path = url.pathname;
 
     if (path === "/") {
