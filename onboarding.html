@@ -137,13 +137,12 @@
     .has-tip { position: relative; }
     .info-tip { display: inline-block; margin-left: 8px; vertical-align: middle; }
     .info-btn {
-      width: 17px; height: 17px; border-radius: 50%;
-      border: 1px solid var(--mid); background: transparent; color: var(--mid);
-      font-family: 'Fraunces', serif; font-style: italic; font-size: 11px; line-height: 15px;
-      text-transform: none; letter-spacing: 0; padding: 0; cursor: pointer;
+      border: none; border-bottom: 1px solid var(--mid); background: transparent; color: var(--mid);
+      font-family: 'Fraunces', serif; font-style: italic; font-size: 14px; line-height: 1.1;
+      text-transform: none; letter-spacing: 0; padding: 0 3px 1px; cursor: pointer; border-radius: 0;
       transition: color 0.2s, border-color 0.2s;
     }
-    .info-btn:hover, .info-btn:focus-visible, .info-tip.open .info-btn { color: var(--forest); border-color: var(--forest); outline: none; }
+    .info-btn:hover, .info-btn:focus-visible, .info-tip.open .info-btn { color: var(--forest); border-bottom-color: var(--forest); outline: none; }
     .info-note {
       display: none; position: absolute; left: 0; top: calc(100% + 2px); z-index: 5;
       width: 280px; max-width: 100%; padding: 12px 14px;
