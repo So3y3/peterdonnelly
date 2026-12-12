@@ -63,6 +63,10 @@
     {
       "source": "/trauma-informed-therapy",
       "destination": "/trauma-informed-therapy.html"
+    },
+    {
+      "source": "/group-therapy",
+      "destination": "/group-therapy.html"
     }
   ]
 }
