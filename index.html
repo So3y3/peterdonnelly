@@ -933,9 +933,11 @@
       </div>
     </div>
     <div class="reveal d2">
-      <form class="contact-form" action="https://formspree.io/f/mqevvwlo" method="POST" id="contact-form">
-        <input type="hidden" name="_subject" value="New session enquiry, peterdonnelly.co.uk">
-        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" id="contact-form">
+        <input type="hidden" name="access_key" value="6ac9511c-266a-497b-af2b-163782c74fa6">
+        <input type="hidden" name="subject" value="New session enquiry, peterdonnelly.co.uk">
+        <input type="hidden" name="from_name" value="peterdonnelly.co.uk contact form">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-field">
           <label for="name">Your Name</label>
           <input type="text" id="name" name="name" placeholder="First name is fine" required>
@@ -1024,18 +1026,23 @@
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-  // Formspree AJAX
+  // Web3Forms AJAX
   const form = document.getElementById('contact-form');
   const thanks = document.getElementById('form-thanks');
   const formLoadedAt = Date.now();
   if(form){
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if(form.elements['_gotcha'].value) return;
+      if(form.elements['botcheck'].checked) return;
       if(Date.now() - formLoadedAt < 6000) return;
       const data = new FormData(form);
-      const res = await fetch(form.action, { method:'POST', body: data, headers:{ 'Accept':'application/json' } });
-      if(res.ok){ form.style.display='none'; thanks.style.display='block'; }
+      let sent = false;
+      try {
+        const res = await fetch(form.action, { method:'POST', body: data, headers:{ 'Accept':'application/json' } });
+        const out = await res.json().catch(() => ({}));
+        sent = res.ok && out.success !== false;
+      } catch(err) { sent = false; }
+      if(sent){ form.style.display='none'; thanks.style.display='block'; }
       else { alert('Something went wrong, please email hello@peterdonnellytherapy.com directly.'); }
     });
   }
